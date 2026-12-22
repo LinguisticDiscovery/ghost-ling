@@ -56,6 +56,10 @@ html {
   text-align: center;
 }
 
+.gh-content .gh-table {
+  overflow-x: auto; /* Override Ghost's always-on scroll bar. */
+}
+
 .gh-content .gh-table table {
   font-size: 1.75rem;
 }
