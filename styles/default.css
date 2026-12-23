@@ -56,12 +56,34 @@ html {
   text-align: center;
 }
 
+/* Keep superscripts and subscripts from pushing lines apart. */
+sub,
+sup {
+  line-height: 0 !important;
+}
+
 .gh-content .gh-table {
+  margin-inline: auto;
+  max-width: 100%; /* Let wide tables scroll instead of widening the page. */
   overflow-x: auto; /* Override Ghost's always-on scroll bar. */
 }
 
 .gh-content .gh-table table {
+  font-family: var(--font-serif); /* Override Ghost's sans-serif tables. */
   font-size: 1.75rem;
+  white-space: normal; /* Override Ghost styles. */
+  word-break: normal; /* Don't break words in the middle. */
+}
+
+/* Don't make table headers small caps. */
+.gh-content .gh-table table th {
+  font-size: 1em;
+  text-transform: none;
+}
+
+/* Align column headers to the bottom. */
+.gh-content .gh-table table thead th {
+  vertical-align: bottom;
 }
 
 /* For tables with both <caption> and <figcaption>. */

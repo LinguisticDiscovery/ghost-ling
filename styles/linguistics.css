@@ -8,10 +8,6 @@ dfn {
   font-weight: bold;
 }
 
-i em {
-  font-weight: bold;
-}
-
 .ex-header {
   text-decoration: underline;
 }
@@ -20,36 +16,6 @@ i em {
   float: right; /* fallback for inline-end */
   float: inline-end;
   padding-inline-start: 0.25em;
-}
-
-/* Increase specificity here to override Ghost styles. */
-.ex-table,
-.gh-table table.ex-table {
-  font-family: var(--font-serif);
-  font-size: 1em;
-  margin: 0 !important; /* Override Ghost styles, which are already *super* specific for this. */
-  word-break: keep-all;
-
-  .ex & {
-    margin-inline-start: -0.5em;
-  }
-
-  & + .ex-source {
-    margin: 0 !important; /* Override Ghost styles, which are already *super* specific for this. */
-  }
-
-  & :is(td, th) {
-    border-bottom: none; /* Override Ghost styles. */
-    padding: var(--text-padding);
-  }
-}
-
-.ex .ex-table {
-  & th,
-  & > tbody:first-of-type > tr:first-child td,
-  & > tr:first-child td {
-    padding-block-start: 0;
-  }
 }
 
 :not(table):has(+ .ex-source) {
@@ -100,16 +66,12 @@ i em {
   counter-reset: examples;
 }
 
-.gh-table {
-  margin-inline: auto;
-}
-
-.gh-content .gh-table table {
-  white-space: normal; /* Override Ghost styles. */
-}
-
 .gl {
-  font-variant: small-caps;
+  font-variant-caps: all-small-caps;
+
+  &[title] {
+    cursor: help;
+  }
 }
 
 .igl {
@@ -120,7 +82,11 @@ i em {
   display: block;
 
   abbr {
-    font-variant: small-caps;
+    font-variant-caps: all-small-caps;
+
+    &[title] {
+      cursor: help;
+    }
   }
 
   .morphemes,

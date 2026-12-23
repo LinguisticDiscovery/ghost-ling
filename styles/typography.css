@@ -1,37 +1,26 @@
 /* Typography */
 
 :root {
-  --font-mono:  'Fira Mono', monospace;
-  --font-sans:  'Fira Sans', sans-serif;
-  --font-serif:
-    'Libertinus Serif',
-    'Linux Libertine',
-    'Gentium Plus',
-    'Charis SIL',
-    'Doulos SIL',
-    'EB Garamond',
-    'Georgia',
-    'Source Serif Pro',
-    'Noto Serif',
-    'Times New Roman',
-    serif;
+  --font-mono: 'Fira Mono', monospace;
+  --font-sans: 'Fira Sans', sans-serif;
+  --font-serif: 'Gentium', 'Gentium Plus', 'Charis SIL', 'Georgia',
+    'Times New Roman', serif;
   --font-serif-alt: var(--font-serif);
-  --text-padding:   0.25em 0.5em;
+  --gh-font-heading: var(--font-serif); /* Headings and site title */
+  --text-padding: 0.25em 0.5em;
 }
 
 * {
   letter-spacing: normal !important;
-  line-height:    1.5 !important;
 }
 
 :is(h1, h2, h3, h4, h5, h6) {
-  font-family: 'Libertinus Serif Display', serif !important;
-  font-weight: revert !important;
+  font-weight: 700 !important;
   line-height: 1.25 !important;
 }
 
 body {
-  font-variant-ligatures:  no-common-ligatures;
+  font-variant-ligatures: no-common-ligatures;
   text-underline-position: under;
 }
 
@@ -41,6 +30,17 @@ body {
 
 .gh-content {
   font-size: 1.25em;
+}
+
+.gh-content,
+.gh-content * {
+  letter-spacing: 0.01em !important; /* Gentium is a little tight. */
+  line-height: 1.5;
+}
+
+/* Headings don't need the extra space. */
+.gh-content :is(h1, h2, h3, h4, h5, h6) {
+  letter-spacing: normal !important;
 }
 
 .gh-navigation {
