@@ -64,6 +64,12 @@ html {
   font-size: 1.75rem;
 }
 
+/* For tables with both <caption> and <figcaption>. */
+.gh-content figure > .gh-table {
+  width: fit-content;
+  max-width: 100%;
+}
+
 table caption {
   font-style: italic;
 }
